@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sapori Viva - Authentic Italian Pasta</title>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo h1 {
+            color: #c41e3a;
+            font-size: 28px;
+            font-style: italic;
+        }
+        
+        .nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav li {
+            margin-left: 25px;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav a:hover {
+            color: #c41e3a;
+        }
+        
+        /* Page Styles */
+        .page {
+            /* updated: use opacity transition for smooth switching */
+            display: none;
+            opacity: 0;
+            transition: opacity 240ms ease;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Hero Section with Background Image */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80') no-repeat center center/cover;
+        }
+        
+        .hero-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background-color: #c41e3a;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background-color: #a01a30;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .features h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+            color: #c41e3a;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .testimonials h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .author {
+            font-weight: bold;
+            color: #c41e3a;
+            text-align: right;
+        }
+        
+        /* Menu Page Styles */
+        .menu-description {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-item h3 {
+            padding: 15px 20px 5px;
+            color: #c41e3a;
+        }
+        
+        .menu-item p {
+            padding: 0 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .price {
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        .btn-add {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn-add:hover {
+            background-color: #c41e3a;
+        }
+
+        /* small visual for "just added" */
+        .btn-add.added {
+            transform: scale(0.98);
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.25);
+        }
+        
+        /* Cart Page Styles */
+        .cart-items {
+            margin: 40px 0;
+        }
+        
+        .empty-cart-message {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            padding: 40px 0;
+        }
+        
+        .cart-total {
+            text-align: right;
+            padding: 20px 0;
+            border-top: 2px solid #eee;
+        }
+        
+        .cart-total h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* cart item row */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            margin-bottom: 12px;
+        }
+
+        .cart-item .left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cart-item .name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .cart-item .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+        }
+
+        .cart-item .qty {
+            min-width: 24px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .remove-item {
+            background: transparent;
+            border: none;
+            color: #c41e3a;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* Auth Page Styles */
+        .auth-container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .auth-tabs {
+            display: flex;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: #f1f1f1;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .auth-tab.active {
+            background: white;
+            border-bottom: 3px solid #c41e3a;
+        }
+        
+        .auth-form {
+            padding: 30px;
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        /* Checkout Page Styles */
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .checkout-form, .order-summary {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .checkout-form h3, .order-summary h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            color: #333;
+        }
+        
+        .order-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 5px 0;
+        }
+        
+        .order-line.total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-top: 2px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        /* Footer Styles */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3, .footer-section h4 {
+            margin-bottom: 15px;
+            color: #c41e3a;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+            }
+            
+            .nav ul {
+                margin-top: 15px;
+            }
+            
+            .nav li {
+                margin: 0 10px;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        /* --- small extras --- */
+        .active-link { color: #c41e3a; font-weight: 700; }
+        /* toast */
+        #toast {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 28px;
+            background: rgba(0,0,0,0.85);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 220ms ease;
+        }
+        #toast.show { opacity: 1; pointer-events: auto; }
+
+        /* tiny bump animation for cart count */
+        #cart-count.bump {
+            transform: scale(1.18);
+            transition: transform 160ms ease;
+            display: inline-block;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Sapori Viva</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#" data-page="home" class="active-link">Home</a></li>
+                    <li><a href="#" data-page="menu">Menu</a></li>
+                    <li><a href="#" data-page="cart">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="#" data-page="login">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area with Pages -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Authentic Italian Pasta</h2>
+                    <p>Experience the taste of Italy in every bite</p>
+                    <button class="btn-primary" data-page="menu">View Menu</button>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="container">
+                    <h2>Why Choose Sapori Viva?</h2>
+                    <div class="feature-grid">
+                        <div class="feature">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ea598900-2a94-4070-a0e3-60eefb01b9b5.png" alt="Fresh ingredients icon with tomatoes, basil and garlic on wooden background">
+                            <h3>Fresh Ingredients</h3>
+                            <p>We use only the freshest, highest quality ingredients imported directly from Italy.</p>
+                        </div>
+                        <div class="feature">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8cb73b1f-f34c-4a61-b6ce-0a9334ddb305.png" alt="Traditional cooking methods with chef preparing pasta in kitchen">
+                            <h3>Traditional Recipes</h3>
+                            <p>Our pasta is made following authentic Italian family recipes passed down for generations.</p>
+                        </div>
+                        <div class="feature">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/306ea5aa-16cd-4433-9573-33e669c6ac79.png" alt="Cozy restaurant interior with warm lighting and Italian decor">
+                            <h3>Cozy Ambiance</h3>
+                            <p>Enjoy your meal in our warm, inviting restaurant that brings a taste of Italy to you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials">
+                <div class="container">
+                    <h2>What Our Customers Say</h2>
+                    <div class="testimonial-grid">
+                        <div class="testimonial">
+                            <p>"The best pasta I've had outside of Italy! The carbonara is simply divine."</p>
+                            <p class="author">- Maria L.</p>
+                        </div>
+                        <div class="testimonial">
+                            <p>"Authentic flavors and perfect al dente texture every time. A true gem!"</p>
+                            <p class="author">- Roberto G.</p>
+                        </div>
+                        <div class="testimonial">
+                            <p>"The atmosphere takes me back to my grandmother's kitchen in Sicily. Perfetto!"</p>
+                            <p class="author">- Sophia R.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Page -->
+        <section id="menu" class="page">
+            <div class="container">
+                <h2>Our Pasta Selection</h2>
+                <p class="menu-description">All pastas are made fresh daily and served with your choice of sauce</p>
+                
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a47eabbf-ada9-4368-abb7-12bceaed0979.png" alt="Spaghetti Carbonara with creamy sauce, pancetta and grated cheese">
+                        <h3>Spaghetti Carbonara</h3>
+                        <p>Classic Roman pasta with eggs, cheese, pancetta, and black pepper</p>
+                        <div class="price">$16.99</div>
+                        <button class="btn-add" data-id="1" data-name="Spaghetti Carbonara" data-price="16.99">Add to Cart</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/545e3042-559c-4205-bdb8-c931bb6f4472.png" alt="Fettuccine Alfredo with rich creamy Parmesan sauce and parsley garnish">
+                        <h3>Fettuccine Alfredo</h3>
+                        <p>Ribbon pasta with rich Parmesan cream sauce and butter</p>
+                        <div class="price">$15.99</div>
+                        <button class="btn-add" data-id="2" data-name="Fettuccine Alfredo" data-price="15.99">Add to Cart</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5d3645ee-a977-4414-ae4c-84311a3aad2b.png" alt="Penne Arrabbiata with spicy tomato sauce and fresh basil leaves">
+                        <h3>Penne Arrabbiata</h3>
+                        <p>Tube pasta with spicy tomato sauce, garlic, and red chili peppers</p>
+                        <div class="price">$14.99</div>
+                        <button class="btn-add" data-id="3" data-name="Penne Arrabbiata" data-price="14.99">Add to Cart</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8263abc0-61c1-495f-af6a-b8541d19b48e.png" alt="Lasagna Bolognese with layered pasta, meat sauce and melted cheese">
+                        <h3>Lasagna Bolognese</h3>
+                        <p>Layered pasta with meat sauce, béchamel, and Parmesan cheese</p>
+                        <div class="price">$18.99</div>
+                        <button class="btn-add" data-id="4" data-name="Lasagna Bolognese" data-price="18.99">Add to Cart</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ffa35062-3960-4fd6-9ad6-3a019b6ee091.png" alt="Ravioli di Ricotta with delicate pasta pillows filled with cheese in sage butter sauce">
+                        <h3>Ravioli di Ricotta</h3>
+                        <p>Delicate pasta pillows filled with ricotta cheese, served with sage butter</p>
+                        <div class="price">$17.99</div>
+                        <button class="btn-add" data-id="5" data-name="Ravioli di Ricotta" data-price="17.99">Add to Cart</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9302139d-21e7-4401-9e7d-12372ea36b19.png" alt="Linguine alle Vongole with fresh clams in white wine garlic sauce">
+                        <h3>Linguine alle Vongole</h3>
+                        <p>Flat pasta with fresh clams, garlic, white wine, and parsley</p>
+                        <div class="price">$19.99</div>
+                        <button class="btn-add" data-id="6" data-name="Linguine alle Vongole" data-price="19.99">Add to Cart</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a8b28510-3eb5-4b4c-b5db-dce43cd0b89f.png" alt="Tagliatelle al Tartufo with ribbon pasta and shaved black truffle">
+                        <h3>Tagliatelle al Tartufo</h3>
+                        <p>Ribbon pasta with black truffle, butter, and Parmesan cheese</p>
+                        <div class="price">$22.99</div>
+                        <button class="btn-add" data-id="7" data-name="Tagliatelle al Tartufo" data-price="22.99">Add to Cart</button>
+                    </div>
+                    
+                    <div class="menu-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/531003e4-600b-4a8a-aa95-c49047cf8cee.png" alt="Orecchiette con Broccoli with ear-shaped pasta and broccoli in garlic olive oil">
+                        <h3>Orecchiette con Broccoli</h3>
+                        <p>"Little ear" pasta with broccoli, garlic, olive oil, and chili flakes</p>
+                        <div class="price">$15.99</div>
+                        <button class="btn-add" data-id="8" data-name="Orecchiette con Broccoli" data-price="15.99">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart" class="page">
+            <div class="container">
+                <h2>Your Cart</h2>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart-message">Your cart is empty</p>
+                </div>
+                <div class="cart-total">
+                    <h3>Total: $<span id="cart-total">0.00</span></h3>
+                    <button id="checkout-btn" class="btn-primary">Proceed to Checkout</button>
+                    <button id="clear-cart-btn" class="btn-add" style="margin-left:8px;background:#eee;color:#333;">Clear Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Register Page -->
+        <section id="login" class="page">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="register">Register</button>
+                    </div>
+                    
+                    <div class="auth-form active" id="login-form">
+                        <h2>Login to Your Account</h2>
+                        <form id="login-form-element">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Login</button>
+                        </form>
+                    </div>
+                    
+                    <div class="auth-form" id="register-form">
+                        <h2>Create an Account</h2>
+                        <form id="register-form-element">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-confirm">Confirm Password</label>
+                                <input type="password" id="register-confirm" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkout" class="page">
+            <div class="container">
+                <h2>Checkout</h2>
+                <div class="checkout-grid">
+                    <div class="checkout-form">
+                        <h3>Shipping Information</h3>
+                        <form id="checkout-form">
+                            <div class="form-group">
+                                <label for="checkout-name">Full Name</label>
+                                <input type="text" id="checkout-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-email">Email</label>
+                                <input type="email" id="checkout-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout-address">Address</label>
+                                <input type="text" id="checkout-address" required>
+                            </div>
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="checkout-city">City</label>
+                                    <input type="text" id="checkout-city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-zip">ZIP Code</label>
+                                    <input type="text" id="checkout-zip" required>
+                                </div>
+                            </div>
+                            
+                            <h3>Payment Information</h3>
+                            <div class="form-group">
+                                <label for="checkout-card">Card Number</label>
+                                <input type="text" id="checkout-card" placeholder="1234 5678 9012 3456" required>
+                            </div>
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="checkout-expiry">Expiry Date</label>
+                                    <input type="text" id="checkout-expiry" placeholder="MM/YY" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkout-cvv">CVV</label>
+                                    <input type="text" id="checkout-cvv" placeholder="123" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary" id="place-order-btn">Place Order</button>
+                        </form>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div id="checkout-items"></div>
+                        <div class="order-totals">
+                            <div class="order-line">
+                                <span>Subtotal</span>
+                                <span>$<span id="checkout-subtotal">0.00</span></span>
+                            </div>
+                            <div class="order-line">
+                                <span>Tax</span>
+                                <span>$<span id="checkout-tax">0.00</span></span>
+                            </div>
+                            <div class="order-line total">
+                                <span>Total</span>
+                                <span>$<span id="checkout-total">0.00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    
+
+    <!-- toast -->
+    <div id="toast" aria-live="polite"></div>
+
+    <script>
+        // Improved JS: real cart (localStorage), render cart items, qty controls, remove, totals,
+        // smooth page switching, toasts, small animations. Uses only existing HTML structure.
+        document.addEventListener('DOMContentLoaded', () => {
+            // Elements
+            const navLinks = document.querySelectorAll('a[data-page]');
+            const pages = document.querySelectorAll('.page');
+            const pageButtons = document.querySelectorAll('button[data-page]');
+            const addButtons = document.querySelectorAll('.btn-add'); // menu buttons
+            const cartCountEl = document.getElementById('cart-count');
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartTotalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const clearCartBtn = document.getElementById('clear-cart-btn');
+            const checkoutItemsEl = document.getElementById('checkout-items');
+            const checkoutSubtotalEl = document.getElementById('checkout-subtotal');
+            const checkoutTaxEl = document.getElementById('checkout-tax');
+            const checkoutTotalEl = document.getElementById('checkout-total');
+            const checkoutForm = document.getElementById('checkout-form');
+            const toastEl = document.getElementById('toast');
+
+            const STORAGE_KEY = 'saporiviva_cart_v1';
+            // Tax rate used in checkout (change if needed)
+            const TAX_RATE = 0.14;
+
+            // Load cart from localStorage
+            let cart = loadCart();
+
+            // Utility functions
+            function formatPrice(n) {
+                return Number(n || 0).toFixed(2);
+            }
+
+            function saveCart() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+                } catch (e) {
+                    console.warn('Could not save cart', e);
+                }
+            }
+
+            function loadCart() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return [];
+                    const parsed = JSON.parse(raw);
+                    if (!Array.isArray(parsed)) return [];
+                    return parsed;
+                } catch (e) {
+                    console.warn('Could not load cart', e);
+                    return [];
+                }
+            }
+
+            function cartTotals() {
+                const subtotal = cart.reduce((s, it) => s + (it.price * it.qty), 0);
+                const tax = subtotal * TAX_RATE;
+                const total = subtotal + tax;
+                return { subtotal, tax, total };
+            }
+
+            function updateCartCount(bump = true) {
+                const totalQty = cart.reduce((s, it) => s + it.qty, 0);
+                cartCountEl.textContent = totalQty;
+                if (bump) {
+                    cartCountEl.classList.add('bump');
+                    setTimeout(() => cartCountEl.classList.remove('bump'), 180);
+                }
+            }
+
+            function showToast(message, ms = 1600) {
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                setTimeout(() => toastEl.classList.remove('show'), ms);
+            }
+
+            function showPage(targetId) {
+                pages.forEach(p => {
+                    if (p.id === targetId) {
+                        p.classList.add('active');
+                    } else {
+                        p.classList.remove('active');
+                    }
+                });
+                // update active nav link look
+                navLinks.forEach(a => {
+                    if (a.dataset.page === targetId) a.classList.add('active-link');
+                    else a.classList.remove('active-link');
+                });
+                // render appropriate data when showing cart/checkout
+                if (targetId === 'cart') renderCart();
+                if (targetId === 'checkout') renderCheckout();
+            }
+
+            // Add item to cart by data from menu button
+            function addToCartFromButton(btn) {
+                const id = String(btn.dataset.id);
+                const name = btn.dataset.name || '';
+                const price = parseFloat(btn.dataset.price) || 0;
+                addToCart({ id, name, price, qty: 1 });
+                // visual feedback
+                btn.classList.add('added');
+                setTimeout(() => btn.classList.remove('added'), 180);
+            }
+
+            // Add item object (id,name,price,qty)
+            function addToCart(item) {
+                const existing = cart.find(i => String(i.id) === String(item.id));
+                if (existing) {
+                    existing.qty += (item.qty || 1);
+                } else {
+                    cart.push({ id: String(item.id), name: item.name, price: Number(item.price), qty: item.qty || 1 });
+                }
+                saveCart();
+                updateCartCount();
+                renderCart(); // keep cart UI fresh
+                showToast(`${item.name} added to cart`);
+            }
+
+            function removeFromCart(id) {
+                id = String(id);
+                cart = cart.filter(i => String(i.id) !== id);
+                saveCart();
+                updateCartCount();
+                renderCart();
+            }
+
+            function changeQty(id, delta) {
+                id = String(id);
+                const item = cart.find(i => String(i.id) === id);
+                if (!item) return;
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    // remove
+                    removeFromCart(id);
+                    return;
+                }
+                saveCart();
+                renderCart();
+                updateCartCount();
+            }
+
+            function clearCart() {
+                cart = [];
+                saveCart();
+                renderCart();
+                updateCartCount();
+                showToast('Cart cleared');
+            }
+
+            // Render cart page items
+            function renderCart() {
+                cartItemsEl.innerHTML = '';
+                if (cart.length === 0) {
+                    cartItemsEl.innerHTML = '<p class="empty-cart-message">Your cart is empty</p>';
+                    cartTotalEl.textContent = '0.00';
+                    return;
+                }
+                let subtotal = 0;
+                cart.forEach(it => {
+                    subtotal += it.price * it.qty;
+                    const row = document.createElement('div');
+                    row.className = 'cart-item';
+                    row.innerHTML = `
+                        <div class="left">
+                            <div class="name">${escapeHtml(it.name)}</div>
+                            <div class="controls">
+                                <button class="qty-btn" data-action="decrease" data-id="${it.id}">-</button>
+                                <span class="qty">${it.qty}</span>
+                                <button class="qty-btn" data-action="increase" data-id="${it.id}">+</button>
+                                <button class="remove-item" data-id="${it.id}">Remove</button>
+                            </div>
+                        </div>
+                        <div class="price">$${formatPrice(it.price * it.qty)}</div>
+                    `;
+                    cartItemsEl.appendChild(row);
+                });
+                cartTotalEl.textContent = formatPrice(subtotal);
+            }
+
+            // Render checkout summary
+            function renderCheckout() {
+                checkoutItemsEl.innerHTML = '';
+                if (cart.length === 0) {
+                    checkoutItemsEl.innerHTML = '<p class="empty-cart-message">Your cart is empty</p>';
+                    checkoutSubtotalEl.textContent = '0.00';
+                    checkoutTaxEl.textContent = '0.00';
+                    checkoutTotalEl.textContent = '0.00';
+                    return;
+                }
+                const totals = cartTotals();
+                cart.forEach(it => {
+                    const div = document.createElement('div');
+                    div.className = 'order-line';
+                    div.innerHTML = `<span>${escapeHtml(it.name)} x ${it.qty}</span><span>$${formatPrice(it.price * it.qty)}</span>`;
+                    checkoutItemsEl.appendChild(div);
+                });
+                checkoutSubtotalEl.textContent = formatPrice(totals.subtotal);
+                checkoutTaxEl.textContent = formatPrice(totals.tax);
+                checkoutTotalEl.textContent = formatPrice(totals.total);
+            }
+
+            // small utility to prevent XSS if you later render names from server
+            function escapeHtml(str) {
+                if (!str) return '';
+                return str.replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+            }
+
+            // Event delegation for cart controls (+/-/remove)
+            cartItemsEl.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                const id = btn.dataset.id;
+                if (btn.classList.contains('qty-btn')) {
+                    const action = btn.dataset.action;
+                    if (action === 'increase') changeQty(id, +1);
+                    else if (action === 'decrease') changeQty(id, -1);
+                } else if (btn.classList.contains('remove-item')) {
+                    removeFromCart(id);
+                    showToast('Item removed');
+                }
+            });
+
+            // Add-to-cart listeners (menu)
+            document.body.addEventListener('click', (e) => {
+                // catch both <button class="btn-add"> and other future triggers
+                const btn = e.target.closest('.btn-add');
+                if (!btn) return;
+                e.preventDefault();
+                addToCartFromButton(btn);
+            });
+
+            // page navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.dataset.page;
+                    showPage(page);
+                });
+            });
+
+            // button-based page navigation (hero 'View Menu' etc)
+            pageButtons.forEach(b => {
+                b.addEventListener('click', () => {
+                    const page = b.dataset.page;
+                    showPage(page);
+                });
+            });
+
+            // checkout button: only go to checkout if there are items
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showToast('Your cart is empty — add something first');
+                    // optional: go to menu page
+                    showPage('menu');
+                    return;
+                }
+                showPage('checkout');
+            });
+
+            // clear cart
+            clearCartBtn.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showToast('Cart already empty');
+                    return;
+                }
+                if (confirm('Clear all items from cart?')) {
+                    clearCart();
+                }
+            });
+
+            // checkout form submission (simulate)
+            checkoutForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (cart.length === 0) {
+                    showToast('Your cart is empty');
+                    showPage('menu');
+                    return;
+                }
+                // simple validation
+                const fullName = document.getElementById('checkout-name').value.trim();
+                const email = document.getElementById('checkout-email').value.trim();
+                const address = document.getElementById('checkout-address').value.trim();
+                if (!fullName || !email || !address) {
+                    showToast('Please fill shipping details');
+                    return;
+                }
+                // pretend to process payment...
+                showToast('Order placed! Thank you.', 2400);
+                // clear cart & update UI
+                cart = [];
+                saveCart();
+                updateCartCount();
+                renderCart();
+                renderCheckout();
+                // return to home after a short delay
+                setTimeout(() => showPage('home'), 800);
+            });
+
+            // Auth tabs (keep your existing logic)
+            const authTabs = document.querySelectorAll('.auth-tab');
+            const authForms = document.querySelectorAll('.auth-form');
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    authTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    authForms.forEach(form => {
+                        form.classList.remove('active');
+                        if (form.id === `${targetTab}-form`) {
+                            form.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // initial render on load
+            updateCartCount(false);
+            // If user is currently on cart or checkout, render those
+            if (document.getElementById('cart').classList.contains('active')) renderCart();
+            if (document.getElementById('checkout').classList.contains('active')) renderCheckout();
+        });
+    </script>
+</body>
+</html>
